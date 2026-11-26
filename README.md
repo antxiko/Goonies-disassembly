@@ -66,7 +66,7 @@ cartridge places them, plus a **minimap per round** with the doors joined up.
 - **Half the artwork is manufactured at boot** by mirroring.
 
 The lot, with its measurements, in
-[Findings](https://antxiko.github.io/Goonies-disassembly/FINDINGS.html).
+[Findings](https://antxiko.github.io/Goonies-disassembly/CURIOSITIES.html).
 
 ## Licence and credit
 

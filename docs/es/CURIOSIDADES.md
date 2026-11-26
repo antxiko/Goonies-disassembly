@@ -1,6 +1,8 @@
-# Hallazgos
+# Curiosidades
 
-## Las cuatro salas de un nivel no van en columna: van en un plano
+## Hallazgos
+
+### Las cuatro salas de un nivel no van en columna: van en un plano
 
 *Esto lo encontro **[theNestruo](https://github.com/theNestruo)**, en el
 [issue #1](https://github.com/antxiko/Goonies-disassembly/issues/1). Aqui las
@@ -49,12 +51,12 @@ La prueba de que el reparto es el bueno esta en el dibujo: montadas asi, **las
 plataformas y las escaleras siguen de una sala a la de al lado**, y el agua del
 fondo se continua.
 
-![El nivel 8](../imagenes/mapa-nivel-08.png)
+![El nivel 8](../imagenes/mapa-nivel-08.png?v=ab3e16c2)
 
 Los veinticinco mapas de [El mapa](LOS-NIVELES.html) estan rehechos con
 este reparto.
 
-## El cartucho se defiende: protección anticopia
+### El cartucho se defiende: protección anticopia
 
 Dos instrucciones del arranque escriben dentro del propio cartucho:
 
@@ -74,7 +76,7 @@ No es una idea suelta de este cartucho: el mismo par —una escritura sobre un
 Pazos** en su desensamblado del RC-727, donde las llamó `ReadKeys_AC` y
 `VRAM_writeAC`.
 
-## Las 64 puertas de calavera emparejan sin una sola excepcion
+### Las 64 puertas de calavera emparejan sin una sola excepcion
 
 *Tambien de **[theNestruo](https://github.com/theNestruo)**, en el mismo issue:
 pidio un minimapa por ronda con las puertas unidas. No habia forma de dibujarlo
@@ -89,12 +91,12 @@ dice (B, *k*), la puerta *k* del nivel B tiene que decir (A, *j*). **Las 64 del
 cartucho lo cumplen**, sin una excepcion, y ademas **ninguna sale de su ronda**:
 los 25 niveles son cinco grupos de cinco, cerrados.
 
-![La ronda 1](../imagenes/ronda-1.png)
+![La ronda 1](../imagenes/ronda-1.png?v=f161d5ce)
 
 Cada raya de ese minimapa une dos puertas que se emparejan de verdad. Hay uno
 por ronda en [El mapa](LOS-NIVELES.html).
 
-## El nombre de la ronda es su contraseña
+### El nombre de la ronda es su contraseña
 
 En la pantalla del título se puede teclear. `0x53C8` lee el teclado con SNSMAT
 y va metiendo lo tecleado en `0xE4C0` —hasta dieciséis letras, con el índice en
@@ -124,14 +126,14 @@ Los nombres de ronda 2 a 5 tienen sus punteros en `0x53C0`, con `(0xE06C)-2` de
 índice. La quinta, ONE EYED WILLY, es **la única sin `0xFF` de cierre**, y eso
 cuadra: es la ronda a la que se llega, no una que se anuncie.
 
-## Sesenta y cuatro mil casillas en 2.983 bytes
+### Sesenta y cuatro mil casillas en 2.983 bytes
 
 Cien salas de 32x20, todas distintas, en menos de tres mil bytes: veintiuna
-casillas por byte. Está desmenuzado en [El código](EL-CODIGO.html) —bloques de
+casillas por byte. Está desmenuzado en [El código](POR-DENTRO.html) —bloques de
 8x4, el bit de espejar y las colas compartidas—, y el resultado se ve en [Las
 100 salas](LOS-NIVELES.html).
 
-## Las veintisiete condiciones de los objetos escondidos
+### Las veintisiete condiciones de los objetos escondidos
 
 La tabla más larga del cartucho es la de `0x6DBD`: **veintisiete** entradas.
 Cada una es una condición que destapa uno de los objetos escondidos.
@@ -151,7 +153,7 @@ y **dos llevan dos, el 5 y el 16**.
 Los veintisiete, eso sí, se ven exactamente igual: una sola casilla, la `0x91`,
 parpadeando. Lo dice `0x6E14`.
 
-## Los objetos son escudos con carga
+### Los objetos son escudos con carga
 
 La lista de `0x7D9B` son ocho bytes, uno por peligro, y dice **qué objeto del
 inventario para cada uno** —o `0xFF` si no lo para ninguno—. Llevándolo, el
@@ -178,7 +180,7 @@ Son veintitrés objetos, y la tabla de `0x5576` dice en qué nivel está cada un
 veintitrés valores distintos entre 0 y 24, y **faltan justo el 5 y el 14**. Los
 niveles 6 y 15 son los dos únicos sin objeto.
 
-## La demostración es una partida grabada
+### La demostración es una partida grabada
 
 `0x51D5` no simula a nadie: **lee una cinta**. `0x472D` empieza leyendo los
 mandos y el teclado con `0x4742`, pero `0x5206` entra por `0x4730`, que es
@@ -194,7 +196,7 @@ Esto es lo que hace posible cotejar la VRAM arrancando el cartucho **en frío**:
 la presentación, el título y la demostración salen solos, siempre iguales, sin
 partidas grabadas ni puntos de ruptura.
 
-## El perseguidor cuenta casillas para elegir cuerda
+### El perseguidor cuenta casillas para elegir cuerda
 
 Cuando el perseguidor quiere cambiar de altura, `0x756D` y `0x7577` recorren su
 fila **casilla a casilla hacia los dos lados**, contando cuántas hay hasta la
@@ -208,7 +210,7 @@ misma fila no salen los dos hacia la misma cuerda.
 Las cuerdas verdes son las mismas para todos. Lo dice `0x66E4`: el jugador sube
 por la `0x41` pulsando arriba y baja por la `0x53` pulsando abajo.
 
-## El agua se lleva un cuaderno de lo que tapa
+### El agua se lleva un cuaderno de lo que tapa
 
 El chorro de agua baja por la sala pisando casillas. Para poder recogerse sin
 dejar agujeros, cuando encuentra una casilla ocupada **apunta en `0xE1D0` la
@@ -224,7 +226,7 @@ Cada registro de esas tandas son cuatro bytes de patrón y dos de salto a la
 casilla siguiente. El salto de la tercera vuelta **se lee y ya no se usa**: por
 eso cada tanda ocupa dieciséis bytes y no dieciocho.
 
-## La mitad de los dibujos se fabrican al arrancar
+### La mitad de los dibujos se fabrican al arrancar
 
 De los 42 patrones de sprite de 16x16 que trae el cartucho (`0x927F`), **22 no
 están dibujados**: `0x4CDF` los fabrica espejando a los otros. Y con las
@@ -243,37 +245,88 @@ sprite.
 Lo confirma también la tabla de `0x6996`: el dibujo espejado se pinta doce
 píxeles a la izquierda y el normal cuatro.
 
-## La geometría va al revés, y el RLE también
+### La geometría va al revés, y el RLE también
 
 Los ocho bytes de `0x4720` ponen **el color debajo y los patrones encima**, que
 es lo contrario de lo que hacen casi todos. Está en [El
-cartucho](EL-CARTUCHO.html).
+cartucho](POR-DENTRO.html).
 
 Y el descompresor de `0x46A6` también va al contrario de lo que parece: **el bit
 7 puesto es literal** y a cero es repetición. Lo decide a dónde vuelve el
 `djnz`.
 
-## La pantalla del título y la del final son la misma
+### La pantalla del título y la del final son la misma
 
 `0x558D` monta una sola escena, con nueve personajes andando, y de ella salen
 las dos: solo cambia por `(0xE06C)==6`, o sea después de pasarse el juego. El
 rótulo THE GOONIES se pinta **encima** de ese decorado y no se borra al entrar
 en él, porque entre escena y escena el cartucho solo limpia la tabla de nombres.
 
-## Un sprite se apaga con un 0xC0 en la fila
+### Un sprite se apaga con un 0xC0 en la fila
 
 En `0x6576`, un sprite se quita poniéndole `0xC0` en el byte de la **fila**, que
 es el convenio del VDP. No en el del patrón — y `0xC0` también es un número de
 patrón perfectamente válido. Comprobar el byte equivocado se come sprites
 buenos: la postura 7 del jugador salía sin cuerpo.
 
-## El rótulo dice 1986
+### El rótulo dice 1986
 
 No hace falta una ficha de fuera: el rótulo de la pantalla del título, dibujado
 desde la ROM, pone **© KONAMI 1986**, y debajo el aviso de marca de Warner Bros.
 de 1985. La película es de 1985; el cartucho, de 1986.
 
-## La marca oculta de la casa
+### La marca oculta de la casa
 
-Está contada en [El cartucho](EL-CARTUCHO.html). El hallazgo es de **Manuel
+Está contada en [El cartucho](POR-DENTRO.html). El hallazgo es de **Manuel
 Pazos**, y este cartucho cierra un carácter que estaba sin confirmar.
+
+## Preguntas abiertas
+
+Los 32.768 bytes están explicados y el listado reproduce la ROM byte a byte.
+Lo que sigue no son huecos del desensamblado: son cosas que el cartucho hace y
+de las que no se ha medido el **porqué**.
+
+### Los dos niveles con dos objetos escondidos
+
+Las veintisiete condiciones de `0x6DBD` se usan las veintisiete, una vez cada
+una. Veintitrés niveles llevan un objeto escondido y **dos llevan dos: el 5 y
+el 16**. Que sean esos dos y no otros no está medido.
+
+### Los niveles 6 y 15
+
+La tabla de `0x5576` deja sin objeto justo esos dos, y eso está medido. Lo que
+no está medido es si es a propósito —dos niveles de descanso, uno por ronda— o
+si es que faltan dos objetos de un plan de veinticinco.
+
+### Las tres voces vacías
+
+Las tres últimas entradas de la tabla de voces valen `0xBFEE`, que es donde
+empieza el relleno `0xFF`. Son voces vacías, y no se sabe si son sitio reservado
+o el rastro de tres piezas que se cayeron.
+
+### Cuánto se juega de verdad
+
+Las cien salas están dibujadas y ninguna se repite, pero **no se ha medido
+cuántas de las cien se pisan en una partida**. El enlace entre salas va por dos
+tablas de 19x4 y por dónde te sales, así que puede haber salas a las que solo se
+llegue por un lado.
+
+### El bicho de patas
+
+Aparece en pocos niveles y siempre uno solo. Está entendido —espera escondido en
+una caja de 8x8 hasta que lo pisan, y el objeto `0x13` impide que se despierte—,
+pero no se ha medido por qué está en esos niveles y no en otros.
+
+### La segunda cabecera
+
+La del Konami Game Master está, y sus once bytes de punteros también. Este
+cartucho no la lee. **De qué es exactamente cada uno de esos once bytes** no se
+ha podido cerrar sin tener delante el cartucho de trucos: el reparto de ese
+espacio cambia de un juego a otro.
+
+### Los caracteres de la marca oculta
+
+Del código de katakana de la casa están confirmados los índices 0 a 44 —el
+*gojūon* corrido— y cinco más: 51, 53, 55, 56 y **58, que lo cierra este
+cartucho**. Los demás siguen sin comprobar, y solo se cerrarán con más
+cartuchos.

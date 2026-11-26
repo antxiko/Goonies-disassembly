@@ -1,6 +1,6 @@
 # El juego
 
-![La pantalla del título](../imagenes/rotulo.png)
+![La pantalla del título](../imagenes/rotulo.png?v=f6ce4fad)
 
 *La pantalla del título, dibujada desde la ROM. El rótulo dice **© KONAMI
 1986**, y debajo el aviso de marca de Warner Bros. de 1985.*
@@ -23,7 +23,7 @@ columna baja de `0x15`, por la derecha si llega a `0xC0`. La fila la elige el
 
 ## El jugador
 
-![Las dieciséis posturas](../imagenes/jugador.png)
+![Las dieciséis posturas](../imagenes/jugador.png?v=fac8a24c)
 
 Seis estados —andar, saltar, escalera, caer, patada y patada en el aire— y
 dieciséis posturas. Cada postura son **tres sprites de 16x16 superpuestos**,
@@ -42,7 +42,7 @@ exactamente las mismas.
 
 ## Los peligros
 
-![Puertas y jaulas](../imagenes/puertas-y-jaulas.png)
+![Puertas y jaulas](../imagenes/puertas-y-jaulas.png?v=bfee4b76)
 
 *La puerta de salida —cerrada y abierta—, la puerta de calavera y las cuatro
 jaulas: cerrada, abierta, con el amigo dentro y con el objeto dentro.*
@@ -69,14 +69,14 @@ donde sale también el color del jugador: chorro de agua `0x01`, estalactita
 `0x02`, gota `0x04`, llamarada `0x08`, columna `0x10`, fuga `0x20` y bola de
 piedra `0x40`.
 
-![Los bichos](../imagenes/bichos.png)
+![Los bichos](../imagenes/bichos.png?v=5481e63f)
 
 *Los patrones de sprite de un solo cuadrado, en los seis colores que usa el
 juego. El color no está en el dibujo: va en el atributo.*
 
 ## El inventario
 
-![Los veintitrés objetos](../imagenes/objetos.png)
+![Los veintitrés objetos](../imagenes/objetos.png?v=b1c9ed9c)
 
 *Los veintitrés objetos, con el nivel en el que sale cada uno debajo.*
 
@@ -97,7 +97,7 @@ los únicos sin objeto.
 Al final de cada ronda, `0x53A7` enseña debajo del rótulo `KEYWORD` el nombre
 de la ronda que acabas de pasar. Ese nombre es la contraseña, porque **son los
 mismos bytes**: MR SLOTH, GOON DOCKS, DOUBLOON, ONE EYED WILLY y GOONIES. Está
-contado entero en [Hallazgos](HALLAZGOS.html).
+contado entero en [Hallazgos](CURIOSIDADES.html).
 
 ## El mapa
 

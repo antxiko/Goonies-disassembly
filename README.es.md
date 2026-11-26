@@ -68,7 +68,7 @@ cartucho las pone, más un **minimapa por ronda** con las puertas unidas.
 - **La mitad de los dibujos se fabrican al arrancar**, espejando.
 
 Todo, con su medida, en
-[Hallazgos](https://antxiko.github.io/Goonies-disassembly/es/HALLAZGOS.html).
+[Hallazgos](https://antxiko.github.io/Goonies-disassembly/es/CURIOSIDADES.html).
 
 ## Licencia y crédito
 

@@ -395,7 +395,7 @@ class TestLasCifrasDeLaPortada(unittest.TestCase):
 
     def setUp(self):
         sys.path.insert(0, os.path.join(RAIZ, "tools"))
-        import make_web
+        import contenido_web as make_web
         self.w = make_web
 
     def test_la_suma_de_bytes_da_el_cartucho(self):
@@ -443,7 +443,7 @@ class TestLasCifrasDeLaPortada(unittest.TestCase):
                 sha = linea.split("=")[1].strip()
         self.assertIsNotNone(sha)
         for idioma in ("es", "en"):
-            ficha = " ".join(self.w.TXT[idioma]["ficha"])
+            ficha = " ".join(self.w.PORTADA[idioma]["ficha"])
             self.assertIn(sha[:8], ficha,
                           "la ficha en %s no lleva el sha de este cartucho"
                           % idioma)
@@ -575,8 +575,8 @@ CITAS_LEGITIMAS = {
                                        "Football", "Hyper Sports",
                                        "Sky Jaguar", "Yie Ar Kung-Fu")),
 }
-CITAS_LEGITIMAS["EL-CARTUCHO.html"] = CITAS_LEGITIMAS["EL-CARTUCHO.md"]
-CITAS_LEGITIMAS["THE-CARTRIDGE.html"] = CITAS_LEGITIMAS["THE-CARTRIDGE.md"]
+CITAS_LEGITIMAS["UNDER-THE-HOOD.md"] = CITAS_LEGITIMAS["THE-CARTRIDGE.md"]
+CITAS_LEGITIMAS["POR-DENTRO.md"] = CITAS_LEGITIMAS["EL-CARTUCHO.md"]
 
 
 class TestSinNombresDeOtroJuego(unittest.TestCase):
@@ -1103,7 +1103,7 @@ class TestLaCacheNoPuedeServirUnaImagenVieja(unittest.TestCase):
 
     def imagenes_del_html(self):
         """(fichero html, src tal cual, ruta del png) de cada <img> local."""
-        for raiz, _, ficheros in os.walk(DOCS):
+        for raiz, _, ficheros in os.walk(os.path.join(RAIZ, "work", "_site")):
             for fn in sorted(ficheros):
                 if not fn.endswith(".html"):
                     continue

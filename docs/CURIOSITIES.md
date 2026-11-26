@@ -1,6 +1,8 @@
-# Findings
+# Curiosities
 
-## The four rooms of a level are not a column: they are a plan
+## Findings
+
+### The four rooms of a level are not a column: they are a plan
 
 *Found by **[theNestruo](https://github.com/theNestruo)**, in
 [issue #1](https://github.com/antxiko/Goonies-disassembly/issues/1). This page
@@ -51,11 +53,11 @@ The proof that the arrangement is right is in the picture: put together like
 this, **platforms and ladders carry on from one room into the next**, and the
 water at the bottom runs through.
 
-![Level 8](imagenes/mapa-nivel-08.png)
+![Level 8](imagenes/mapa-nivel-08.png?v=ab3e16c2)
 
 All twenty-five maps in [The map](THE-LEVELS.html) are redrawn with it.
 
-## The cartridge defends itself: copy protection
+### The cartridge defends itself: copy protection
 
 Two instructions in the start-up write inside the cartridge itself:
 
@@ -75,7 +77,7 @@ and another over the operand of a `jp`— turns up in nine cartridges of this se
 them in his disassembly of RC-727, where he named them `ReadKeys_AC` and
 `VRAM_writeAC`.
 
-## All 64 skull doors pair up without a single exception
+### All 64 skull doors pair up without a single exception
 
 *Also **[theNestruo](https://github.com/theNestruo)**, in the same issue: he
 asked for a minimap per round with the doors joined by lines. There was no way
@@ -91,12 +93,12 @@ then door *k* of level B has to say (A, *j*). **All 64 in the cartridge do**,
 without one exception, and on top of that **none leaves its round**: the 25
 levels are five closed groups of five.
 
-![Round 1](imagenes/ronda-1.png)
+![Round 1](imagenes/ronda-1.png?v=f161d5ce)
 
 Every line on that minimap joins two doors that really pair up. There is one
 per round in [The map](THE-LEVELS.html).
 
-## The name of the round is its password
+### The name of the round is its password
 
 You can type on the title screen. `0x53C8` reads the keyboard with SNSMAT and
 piles what you type into `0xE4C0` — up to sixteen letters, with the index in
@@ -127,14 +129,14 @@ The names for rounds 2 to 5 have their pointers at `0x53C0`, indexed by
 `0xFF`**, and that fits: it is the round you reach, never one that gets
 announced.
 
-## Sixty-four thousand tiles in 2,983 bytes
+### Sixty-four thousand tiles in 2,983 bytes
 
 A hundred rooms of 32x20, all of them different, in under three thousand bytes:
-twenty-one tiles per byte. It is taken apart in [The code](THE-CODE.html) — 8x4
+twenty-one tiles per byte. It is taken apart in [The code](UNDER-THE-HOOD.html) — 8x4
 blocks, the mirror bit and the shared tails — and the result is on show in [The
 100 rooms](THE-LEVELS.html).
 
-## The twenty-seven ways to uncover a hidden item
+### The twenty-seven ways to uncover a hidden item
 
 The longest table in the cartridge is the one at `0x6DBD`: **twenty-seven**
 entries. Each is a condition that uncovers one of the hidden items.
@@ -153,7 +155,7 @@ two, levels 5 and 16**.
 All twenty-seven, mind you, look exactly alike: a single tile, `0x91`, blinking.
 That is `0x6E14`.
 
-## Items are shields with charges
+### Items are shields with charges
 
 The list at `0x7D9B` is eight bytes, one per hazard, and it says **which
 inventory item stops each one** — or `0xFF` if none does. Carrying it, the hit
@@ -180,7 +182,7 @@ There are twenty-three items, and the table at `0x5576` says which level each is
 in: twenty-three distinct values between 0 and 24, and **5 and 14 are exactly
 the ones missing**. Levels 6 and 15 are the only two with no item.
 
-## The demo is a recorded game
+### The demo is a recorded game
 
 `0x51D5` simulates nobody: it **plays back a tape**. `0x472D` starts by reading
 the joystick and keyboard with `0x4742`, but `0x5206` jumps in at `0x4730`,
@@ -196,7 +198,7 @@ This is what makes it possible to check VRAM by booting the cartridge **from
 cold**: the intro, the title and the demo come up on their own, always the same,
 with no savestates and no breakpoints.
 
-## The chaser counts tiles to pick a rope
+### The chaser counts tiles to pick a rope
 
 When the chaser wants to change height, `0x756D` and `0x7577` walk its row
 **tile by tile in both directions**, counting how many there are until they hit
@@ -210,7 +212,7 @@ not both make for the same rope.
 The green ropes are the same for everyone. `0x66E4` says so: the player climbs
 `0x41` pressing up and goes down `0x53` pressing down.
 
-## The water keeps a notebook of what it covers
+### The water keeps a notebook of what it covers
 
 The water jet runs down the room standing on tiles. So it can retract without
 leaving holes, whenever it meets an occupied tile it **writes down at `0xE1D0`
@@ -226,7 +228,7 @@ Each record in those batches is four bytes of pattern and two of jump to the
 next tile. The third jump **is read and then not used**: that is why each batch
 takes sixteen bytes and not eighteen.
 
-## Half the artwork is manufactured at boot
+### Half the artwork is manufactured at boot
 
 Of the 42 16x16 sprite patterns the cartridge carries (`0x927F`), **22 are not
 drawn**: `0x4CDF` manufactures them by mirroring the others. Same with tiles: 34
@@ -245,17 +247,17 @@ patterns.
 The table at `0x6996` confirms it too: the mirrored drawing is painted twelve
 pixels to the left and the normal one four.
 
-## The geometry is upside down, and so is the RLE
+### The geometry is upside down, and so is the RLE
 
 The eight bytes at `0x4720` put **colour low and patterns high**, which is the
 opposite of what nearly everyone does. It is in [The
-cartridge](THE-CARTRIDGE.html).
+cartridge](UNDER-THE-HOOD.html).
 
 And the decompressor at `0x46A6` runs backwards from what it looks like too:
 **bit 7 set means literal** and clear means run. It is decided by where the
 `djnz` jumps back to.
 
-## The title screen and the ending are the same screen
+### The title screen and the ending are the same screen
 
 `0x558D` builds a single scene, with nine characters walking, and both come out
 of it: it only differs on `(0xE06C)==6`, that is after you finish the game. The
@@ -263,20 +265,70 @@ THE GOONIES lettering is painted **on top** of that scenery and is not erased
 when you enter it, because between scenes the cartridge only clears the name
 table.
 
-## A sprite is switched off with a 0xC0 in the row
+### A sprite is switched off with a 0xC0 in the row
 
 At `0x6576`, a sprite is removed by putting `0xC0` in its **row** byte, which is
 the VDP convention. Not in the pattern byte — and `0xC0` is a perfectly valid
 pattern number too. Checking the wrong byte eats good sprites: the player's
 seventh pose came out with no body.
 
-## The caption says 1986
+### The caption says 1986
 
 No outside catalogue entry needed: the title-screen caption, drawn from the ROM,
 reads **© KONAMI 1986**, with the 1985 Warner Bros. trademark notice below it.
 The film is from 1985; the cartridge, from 1986.
 
-## The house's hidden mark
+### The house's hidden mark
 
-It is covered in [The cartridge](THE-CARTRIDGE.html). The finding is **Manuel
+It is covered in [The cartridge](UNDER-THE-HOOD.html). The finding is **Manuel
 Pazos**'s, and this cartridge pins down a character that was still unconfirmed.
+
+## Open questions
+
+All 32,768 bytes are explained and the listing reproduces the ROM byte for byte.
+What follows are not gaps in the disassembly: they are things the cartridge does
+whose **why** has not been measured.
+
+### The two levels with two hidden items
+
+The twenty-seven conditions at `0x6DBD` are all used, once each. Twenty-three
+levels carry one hidden item and **two carry two: 5 and 16**. Why those two and
+not others has not been measured.
+
+### Levels 6 and 15
+
+The table at `0x5576` leaves exactly those two without an item, and that much is
+measured. What is not measured is whether it is deliberate — one rest level per
+round — or whether two items fell out of a plan for twenty-five.
+
+### The three empty voices
+
+The last three entries in the voice table are `0xBFEE`, which is where the
+`0xFF` padding starts. They are empty voices, and it is not known whether they
+are reserved room or the trace of three pieces that got dropped.
+
+### How much of it is actually played
+
+All hundred rooms are drawn and none repeats, but **how many of the hundred you
+actually walk through in a game has not been measured**. The link between rooms
+goes through two 19x4 tables and depends on which side you leave by, so there
+may be rooms you can only reach from one direction.
+
+### The many-legged creature
+
+It shows up in few levels and always alone. It is understood — it lies hidden in
+an 8x8 box until it is stepped on, and item `0x13` stops it waking — but why it
+is in those levels and not others has not been measured.
+
+### The second header
+
+The Konami Game Master header is there, and so are its eleven pointer bytes.
+This cartridge never reads them. **Exactly what each of those eleven bytes is**
+could not be settled without the cheat cartridge to hand: the layout of that
+space changes from one game to the next.
+
+### The hidden mark's characters
+
+Of the house's katakana code, indices 0 to 44 are confirmed — the *gojūon* in
+order — plus five more: 51, 53, 55, 56 and **58, which this cartridge closes**.
+The rest remain unchecked, and will only be settled with more cartridges.

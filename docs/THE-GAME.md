@@ -1,6 +1,6 @@
 # The game
 
-![The title screen](imagenes/rotulo.png)
+![The title screen](imagenes/rotulo.png?v=f6ce4fad)
 
 *The title screen, drawn from the ROM. The caption reads **© KONAMI 1986**, with
 the 1985 Warner Bros. trademark notice below.*
@@ -23,7 +23,7 @@ picked by the level's *room layout*, one of the 25 bytes at `0x9D67`.
 
 ## The player
 
-![The sixteen poses](imagenes/jugador.png)
+![The sixteen poses](imagenes/jugador.png?v=fac8a24c)
 
 Six states — walk, jump, ladder, fall, kick and mid-air kick — and sixteen
 poses. Each pose is **three overlapping 16x16 sprites**, assembled by `0x586A`
@@ -42,7 +42,7 @@ creatures use exactly the same ones.
 
 ## The hazards
 
-![Doors and cages](imagenes/puertas-y-jaulas.png)
+![Doors and cages](imagenes/puertas-y-jaulas.png?v=bfee4b76)
 
 *The exit door — shut and open — the skull door, and the four cages: shut,
 open, with the friend inside and with the item inside.*
@@ -69,14 +69,14 @@ closes.
 `0x01`, stalactite `0x02`, drip `0x04`, flame `0x08`, column `0x10`, leak
 `0x20` and boulder `0x40`.
 
-![The creatures](imagenes/bichos.png)
+![The creatures](imagenes/bichos.png?v=5481e63f)
 
 *The single-square sprite patterns, in the six colours the game uses. The
 colour is not in the drawing: it lives in the attribute.*
 
 ## The inventory
 
-![The twenty-three items](imagenes/objetos.png)
+![The twenty-three items](imagenes/objetos.png?v=b1c9ed9c)
 
 *The twenty-three items, with the level each appears in underneath.*
 
@@ -98,7 +98,7 @@ are the only two with no item.
 At the end of each round, `0x53A7` shows you, under the `KEYWORD` caption, the
 name of the round you have just cleared. That name *is* the password, because
 they are **the same bytes**: MR SLOTH, GOON DOCKS, DOUBLOON, ONE EYED WILLY and
-GOONIES. The whole story is in [Findings](FINDINGS.html).
+GOONIES. The whole story is in [Findings](CURIOSITIES.html).
 
 ## The map
 
